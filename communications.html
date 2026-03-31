@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Communications — Aluminum Developers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{colors:{steel:'#162D4E','steel-mid':'#1F4070','steel-light':'#2C5F9A',gold:'#D4922A'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <style>*{box-sizing:border-box;}body{font-family:'Inter',system-ui,sans-serif;}</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body class="bg-gray-50 flex min-h-screen">
+
+<aside class="w-60 bg-steel min-h-screen fixed flex flex-col">
+  <div class="px-5 py-5 border-b border-white/10">
+    <div class="flex items-center gap-3"><div class="w-9 h-9 bg-gold rounded-lg flex items-center justify-center"><i class="fas fa-layer-group text-white text-sm"></i></div><div><p class="text-white font-bold text-sm">ALUMINUM</p><p class="text-white font-bold text-sm">DEVELOPERS</p></div></div>
+    <p class="text-white/30 text-xs mt-1">AI Automation · Phase 1</p>
+  </div>
+  <nav class="flex-1 px-3 py-4">
+    <p class="text-white/30 text-xs font-semibold uppercase tracking-widest px-3 mb-2">Phase 1 Workflow</p>
+    <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5 mb-1"><i class="fas fa-chart-line w-4"></i>Dashboard</a>
+    <a href="inquiry.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5 mb-1"><i class="fas fa-inbox w-4"></i>Inquiry Intake</a>
+    <a href="pipeline.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5 mb-1"><i class="fas fa-filter w-4"></i>Lead Pipeline</a>
+    <a href="quotation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5 mb-1"><i class="fas fa-file-invoice w-4"></i>Quotations</a>
+    <a href="communications.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white text-sm bg-gold/15 border-l-2 border-gold font-semibold mb-1"><i class="fas fa-comments w-4 text-gold"></i>Communications</a>
+    <!-- Lead list -->
+    <div class="mt-4 pt-4 border-t border-white/10">
+      <p class="text-white/30 text-xs font-semibold uppercase tracking-widest px-1 mb-2">Active Leads</p>
+      <div class="space-y-1">
+        <div class="px-3 py-2.5 bg-white/8 rounded-lg border-l-2 border-orange-400"><div class="flex items-center gap-1.5 mb-0.5"><span class="w-2 h-2 rounded-full bg-orange-400"></span><p class="text-white text-xs font-semibold">Basil Engineering Co.</p></div><p class="text-orange-400 text-xs pl-3.5">Follow-up Due</p></div>
+        <div class="px-3 py-2 rounded-lg opacity-60 cursor-pointer hover:opacity-80"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-red-400"></span><p class="text-white text-xs">Al-Noor Contracting</p></div><p class="text-red-400 text-xs pl-3.5">Quote Overdue</p></div>
+        <div class="px-3 py-2 rounded-lg opacity-60 cursor-pointer hover:opacity-80"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-blue-400"></span><p class="text-white text-xs">Abdullah Al-Rashidi</p></div><p class="text-blue-400 text-xs pl-3.5">New — Unread</p></div>
+        <div class="px-3 py-2 rounded-lg opacity-60 cursor-pointer hover:opacity-80"><div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-purple-400"></span><p class="text-white text-xs">Al-Ghamdi Villa</p></div><p class="text-purple-400 text-xs pl-3.5">Technical Review</p></div>
+      </div>
+    </div>
+  </nav>
+  <div class="px-4 py-4 border-t border-white/10"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-steel-light flex items-center justify-center text-white text-xs font-bold">OM</div><div><p class="text-white text-xs font-medium">Ops Manager</p><p class="text-white/40 text-xs">Riyadh Office</p></div></div></div>
+</aside>
+
+<main class="ml-60 flex-1">
+  <header class="bg-white border-b border-gray-200 px-8 py-4 sticky top-0 z-20 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-bold text-steel">Basil Engineering Co. — Communications</h1>
+      <p class="text-sm text-gray-500">P-03 · Shop Fronts × 6 · Quote sent 3 days ago · Follow-up Required</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg text-sm font-semibold"><i class="fas fa-plus mr-1"></i>Log Call / Note</button>
+      <button class="px-4 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-sm font-semibold"><i class="fas fa-paper-plane mr-1"></i>Send Follow-up</button>
+    </div>
+  </header>
+
+  <!-- Client Info Strip -->
+  <div class="bg-white border-b border-gray-100 px-8 py-3 flex items-center gap-6">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-full bg-steel/20 flex items-center justify-center font-bold text-steel text-sm">BE</div>
+      <div><p class="text-sm font-bold text-steel">Basil Engineering Co.</p><p class="text-xs text-gray-500">Eng. Basil Al-Otaibi · +966 5X XXX XXXX</p></div>
+    </div>
+    <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold"><i class="fab fa-whatsapp mr-1"></i>WhatsApp</span>
+    <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-xs font-semibold"><i class="fas fa-envelope mr-1"></i>Email</span>
+    <div class="text-xs text-gray-500"><span class="font-semibold">Quote:</span> QT-2026-0041</div>
+    <div class="text-xs text-gray-700 font-semibold">SAR 210,000</div>
+    <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-xs font-semibold">Awaiting Decision</span>
+    <span class="ml-auto text-xs font-bold text-red-500"><i class="fas fa-exclamation-circle mr-1"></i>No response · 3 days</span>
+  </div>
+
+  <div class="p-6 flex gap-6">
+    <!-- Timeline -->
+    <div class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col">
+      <div class="p-5 border-b border-gray-100">
+        <h2 class="font-bold text-steel text-sm">Communication Timeline</h2>
+        <p class="text-xs text-gray-400 mt-0.5">P-03 — All interactions logged automatically via Make.com</p>
+      </div>
+      <div class="flex-1 p-5 space-y-4 overflow-y-auto">
+
+        <!-- Message 1 -->
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-blue-400 mt-1 flex-shrink-0"></div><div class="w-0.5 flex-1 bg-gray-100 mt-1"></div></div>
+          <div class="flex-1 bg-blue-50 rounded-xl p-4 border border-blue-100">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2"><span class="text-xs font-semibold text-blue-600">Auto-Acknowledgement</span><span class="px-2 py-0.5 bg-steel/10 text-steel-light rounded-full text-xs font-semibold">AI — Make.com</span></div>
+              <span class="text-xs text-gray-400">25 Mar · 9:14 AM</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2">Make.com (Auto-AI) · WhatsApp</p>
+            <p class="text-xs text-gray-700 leading-relaxed">"Good morning! Thank you for reaching out to Aluminum Developers. We've received your inquiry for shop fronts (6 units) and have assigned your file to our sales team. You'll hear from us within 24 hours. Reference: QT-2026-0041"</p>
+          </div>
+        </div>
+
+        <!-- Message 2 — Client Reply -->
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-green-500 mt-1 flex-shrink-0"></div><div class="w-0.5 flex-1 bg-gray-100 mt-1"></div></div>
+          <div class="flex-1 bg-green-50 rounded-xl p-4 border border-green-100">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-semibold text-green-700">Client Reply</span>
+              <span class="text-xs text-gray-400">25 Mar · 10:02 AM</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2">Eng. Basil Al-Otaibi · WhatsApp</p>
+            <p class="text-xs text-gray-700 leading-relaxed">"Thank you. Please also include door handles and locks in the quotation. We need delivery within 6 weeks."</p>
+          </div>
+        </div>
+
+        <!-- Message 3 — Quote Sent -->
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-blue-500 mt-1 flex-shrink-0"></div><div class="w-0.5 flex-1 bg-gray-100 mt-1"></div></div>
+          <div class="flex-1 bg-blue-50 rounded-xl p-4 border border-blue-100">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2"><span class="text-xs font-semibold text-blue-600">Quote Sent — PDF Attached</span><span class="px-2 py-0.5 bg-blue-100 text-blue-600 rounded-full text-xs"><i class="fas fa-file-pdf mr-1"></i>QT-2026-0041.pdf</span></div>
+              <span class="text-xs text-gray-400">26 Mar · 2:30 PM</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2">BD Team — Riyadh · Email</p>
+            <p class="text-xs text-gray-700 leading-relaxed">"Dear Eng. Basil, Please find attached our detailed quotation QT-2026-0041 for the 6 shop fronts. Total: SAR 210,000 + VAT. Includes door hardware as requested. Please review and let us know if you'd like any adjustments."</p>
+          </div>
+        </div>
+
+        <!-- Message 4 — Auto Follow-up -->
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-blue-400 mt-1 flex-shrink-0"></div><div class="w-0.5 flex-1 bg-gray-100 mt-1"></div></div>
+          <div class="flex-1 bg-blue-50 rounded-xl p-4 border border-blue-100">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2"><span class="text-xs font-semibold text-blue-600">Auto Follow-up — Day 1</span><span class="px-2 py-0.5 bg-steel/10 text-steel-light rounded-full text-xs font-semibold">AI — Make.com</span></div>
+              <span class="text-xs text-gray-400">27 Mar · 9:00 AM</span>
+            </div>
+            <p class="text-xs text-gray-500 mb-2">Make.com (Auto) · WhatsApp</p>
+            <p class="text-xs text-gray-700 leading-relaxed">"Good morning Eng. Basil! Just checking in on quotation QT-2026-0041 sent yesterday. Please feel free to call if you have any questions. We're happy to arrange a site visit too."</p>
+          </div>
+        </div>
+
+        <!-- Alert -->
+        <div class="flex gap-3">
+          <div class="flex flex-col items-center"><div class="w-3 h-3 rounded-full bg-red-500 mt-1 flex-shrink-0"></div></div>
+          <div class="flex-1 bg-red-50 rounded-xl p-4 border border-red-100">
+            <div class="flex items-center justify-between mb-1">
+              <div class="flex items-center gap-2"><span class="text-xs font-semibold text-red-600">Alert: No Response · 3 Days</span><span class="px-2 py-0.5 bg-steel/10 text-steel-light rounded-full text-xs font-semibold">System · Make.com</span></div>
+              <span class="text-xs text-gray-400">29 Mar · 8:00 AM</span>
+            </div>
+            <p class="text-xs text-red-600 font-medium">Escalation triggered. Manual follow-up required. Assigned to BD Manager.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compose -->
+      <div class="p-4 border-t border-gray-100 flex gap-3">
+        <input type="text" placeholder="Type message or note..." class="flex-1 border border-gray-200 rounded-lg px-4 py-2.5 text-sm bg-gray-50 focus:outline-none focus:border-steel" />
+        <select class="border border-gray-200 rounded-lg px-3 py-2 text-xs bg-gray-50 focus:outline-none"><option>WhatsApp</option><option>Email</option><option>Note</option></select>
+        <button class="px-5 py-2.5 bg-steel text-white rounded-lg text-sm font-semibold">Send →</button>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="w-80 space-y-4">
+      <!-- Follow-up Scheduler -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-steel text-sm">Follow-up Schedule</h3>
+          <span class="px-2 py-1 bg-red-100 text-red-600 rounded-full text-xs font-semibold">Due Now</span>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-start gap-2 p-3 bg-green-50 rounded-lg border border-green-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-green-500 mt-1 flex-shrink-0"></span>
+            <div class="flex-1"><p class="text-xs font-semibold text-green-700">WhatsApp — Personal</p><p class="text-xs text-gray-500">Send personal follow-up message</p><p class="text-xs text-green-600 font-bold mt-1">Today — OVERDUE</p></div>
+          </div>
+          <div class="flex items-start gap-2 p-3 bg-orange-50 rounded-lg border border-orange-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-400 mt-1 flex-shrink-0"></span>
+            <div class="flex-1"><p class="text-xs font-semibold text-orange-600">Phone Call — Manager</p><p class="text-xs text-gray-500">BD Manager call if no WA response</p><p class="text-xs text-orange-500 font-bold mt-1">Today 5:00 PM</p></div>
+          </div>
+          <div class="flex items-start gap-2 p-3 bg-blue-50 rounded-lg border border-blue-100">
+            <span class="w-2.5 h-2.5 rounded-full bg-blue-400 mt-1 flex-shrink-0"></span>
+            <div class="flex-1"><p class="text-xs font-semibold text-blue-600">Email — Formal Follow-up</p><p class="text-xs text-gray-500">With revised timeline offer</p><p class="text-xs text-blue-500 font-bold mt-1">Tomorrow 9:00 AM</p></div>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <button class="flex-1 py-2 bg-steel/8 text-steel rounded-lg text-xs font-semibold">+ Schedule</button>
+          <button class="px-4 py-2 bg-gold text-white rounded-lg text-xs font-semibold">Send Now</button>
+        </div>
+      </div>
+
+      <!-- AI Suggested Response -->
+      <div class="bg-white rounded-xl shadow-sm border border-steel/10 p-5 bg-steel/[0.02]">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-steel text-sm">AI Suggested Response</h3>
+          <span class="px-2 py-1 bg-steel/10 text-steel-light rounded-full text-xs font-semibold">GPT-4o</span>
+        </div>
+        <p class="text-xs text-gray-700 leading-relaxed italic border-l-2 border-steel/20 pl-3">"Good day Eng. Basil, I hope this message finds you well. Following up on our quotation QT-2026-0041 for the 6 shop fronts. We're keen to proceed and can offer a site visit at your convenience. Please let us know if you'd like any adjustments."</p>
+        <div class="flex gap-2 mt-3">
+          <button class="px-3 py-1.5 bg-steel text-white rounded-lg text-xs font-semibold">Use This →</button>
+          <button class="px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg text-xs">Edit</button>
+          <button class="px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg text-xs">Regenerate</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <h3 class="font-bold text-steel text-sm mb-3">Lead Stats</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-gray-50 rounded-lg p-3 text-center"><p class="text-xl font-bold text-steel">4</p><p class="text-xs text-gray-400 mt-0.5">Messages Sent</p></div>
+          <div class="bg-gray-50 rounded-lg p-3 text-center"><p class="text-xl font-bold text-steel">1</p><p class="text-xs text-gray-400 mt-0.5">Client Replies</p></div>
+          <div class="bg-gray-50 rounded-lg p-3 text-center"><p class="text-xl font-bold text-steel">3</p><p class="text-xs text-gray-400 mt-0.5">Days Since Quote</p></div>
+          <div class="bg-red-50 rounded-lg p-3 text-center"><p class="text-xl font-bold text-red-500">25%</p><p class="text-xs text-gray-400 mt-0.5">Response Rate</p></div>
+        </div>
+      </div>
+
+      <!-- Human Actions Required -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
+        <h3 class="font-bold text-steel text-sm mb-3">Human-in-the-Loop Actions</h3>
+        <div class="space-y-2">
+          <div class="flex items-start gap-2 p-2.5 bg-red-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-red-500 mt-1 flex-shrink-0"></span><div><p class="text-xs font-semibold text-red-600">Personal WhatsApp call recommended</p><p class="text-xs text-gray-400">3 days no reply — relationship touch needed</p></div></div>
+          <div class="flex items-start gap-2 p-2.5 bg-orange-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-orange-400 mt-1 flex-shrink-0"></span><div><p class="text-xs font-semibold text-orange-600">Offer site visit or revision</p><p class="text-xs text-gray-400">BD to discuss scope adjustment</p></div></div>
+          <div class="flex items-start gap-2 p-2.5 bg-yellow-50 rounded-lg"><span class="w-2 h-2 rounded-full bg-yellow-400 mt-1 flex-shrink-0"></span><div><p class="text-xs font-semibold text-yellow-700">Escalate to BD Manager if EOD</p><p class="text-xs text-gray-400">No response by 5pm today</p></div></div>
+        </div>
+      </div>
+
+      <!-- Make.com Status -->
+      <div class="bg-steel rounded-xl p-4">
+        <p class="text-xs font-bold text-white mb-1">Make.com — P-03 Automation</p>
+        <p class="text-xs text-white/50 leading-relaxed">Auto-ack: Sent · Day 1 follow-up: Sent · Day 3 escalation: Triggered · <span class="text-white/80 font-semibold">Next: Manual BD action</span></p>
+        <p class="text-xs text-white/30 mt-2">Full audit trail maintained · All comms logged</p>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

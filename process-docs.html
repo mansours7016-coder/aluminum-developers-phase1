@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase 1 Process Documentation — Aluminum Developers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{colors:{steel:'#162D4E','steel-mid':'#1F4070','steel-light':'#2C5F9A',gold:'#D4922A'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <style>
+    *{box-sizing:border-box;}body{font-family:'Inter',system-ui,sans-serif;}
+    .auto-badge{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;}
+    .human-badge{background:#FFF7ED;color:#C2410C;border:1px solid #FED7AA;}
+    .ai-badge{background:#F5F3FF;color:#6D28D9;border:1px solid #DDD6FE;}
+    .make-badge{background:#F0FDF4;color:#15803D;border:1px solid #BBF7D0;}
+    .step-connector{width:2px;background:#E5E7EB;margin:0 auto;}
+    .channel-wa{border-left:4px solid #22C55E;}
+    .channel-email{border-left:4px solid #3B82F6;}
+    .channel-web{border-left:4px solid #8B5CF6;}
+    .channel-phone{border-left:4px solid #6B7280;}
+    @media print{.no-print{display:none;}}
+  </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- TOP NAV -->
+<header class="bg-steel text-white px-8 py-4 sticky top-0 z-30 shadow-lg no-print">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <div class="w-8 h-8 bg-gold rounded-lg flex items-center justify-center"><i class="fas fa-layer-group text-white text-sm"></i></div>
+      <div>
+        <p class="font-bold text-sm">ALUMINUM DEVELOPERS</p>
+        <p class="text-white/50 text-xs">Phase 1 · Business Process Documentation · v2.0 · March 2026</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-white/60 hover:text-white text-xs"><i class="fas fa-arrow-left mr-1"></i>Dashboard</a>
+      <span class="text-white/20">|</span>
+      <span class="text-xs text-white/60">Confidential — Internal Use Only</span>
+      <button onclick="window.print()" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-xs font-medium"><i class="fas fa-print mr-1"></i>Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto px-6 py-8">
+
+  <!-- TITLE BLOCK -->
+  <div class="bg-white rounded-2xl p-8 mb-8 border border-gray-100 shadow-sm">
+    <div class="flex items-start justify-between">
+      <div>
+        <span class="inline-block px-3 py-1 bg-gold/10 text-gold rounded-full text-xs font-semibold mb-3">Phase 1 — Confirmed Scope</span>
+        <h1 class="text-3xl font-extrabold text-steel mb-2">Business Process Documentation</h1>
+        <p class="text-gray-500 text-base max-w-3xl">Complete step-by-step workflow for every input channel through the inquiry-to-quotation journey. Each step is classified by actor, tool, automation type, and human-in-the-loop requirement.</p>
+      </div>
+      <div class="text-right flex-shrink-0 ml-8">
+        <p class="text-xs text-gray-400 mb-1">Document Version</p>
+        <p class="text-sm font-bold text-steel">v2.0 — Post Workshop</p>
+        <p class="text-xs text-gray-400 mt-2 mb-0.5">Based on</p>
+        <p class="text-xs text-gray-600 font-medium">Workshop Response Memorandum<br/>27 March 2026</p>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="flex flex-wrap items-center gap-3 mt-6 pt-6 border-t border-gray-100">
+      <span class="text-xs font-semibold text-gray-500 mr-1">Step Types:</span>
+      <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO — Fully Automated</span>
+      <span class="ai-badge px-2.5 py-1 rounded-full text-xs font-semibold">AI — OpenAI Processing</span>
+      <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE — Make.com Trigger</span>
+      <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN — Manual Action Required</span>
+      <span class="ml-auto text-xs text-gray-400">Processes: P-01 · P-02 · P-03 · P-04 · P-05</span>
+    </div>
+  </div>
+
+  <!-- CHANNEL OVERVIEW STRIP -->
+  <div class="grid grid-cols-4 gap-4 mb-8">
+    <div class="bg-white rounded-xl p-5 border-l-4 border-green-500 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><i class="fab fa-whatsapp text-green-600 text-2xl"></i><div><p class="font-bold text-steel text-sm">WhatsApp</p><p class="text-xs text-gray-500">Primary Channel</p></div></div>
+      <p class="text-xs text-gray-600 leading-relaxed">Matches communication habits. Lowest adoption friction. Highest inquiry volume. Supports Arabic and English. Make.com monitors via API.</p>
+      <div class="mt-3 flex gap-2"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO intake</span><span class="ai-badge px-2 py-0.5 rounded text-xs font-semibold">AI classify</span></div>
+    </div>
+    <div class="bg-white rounded-xl p-5 border-l-4 border-blue-500 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><i class="fas fa-envelope text-blue-500 text-2xl"></i><div><p class="font-bold text-steel text-sm">Email</p><p class="text-xs text-gray-500">Standard Business Channel</p></div></div>
+      <p class="text-xs text-gray-600 leading-relaxed">Formal inquiries, consultant specs, and document attachments. Monitored alongside WhatsApp. Make.com triggers on new messages.</p>
+      <div class="mt-3 flex gap-2"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO intake</span><span class="ai-badge px-2 py-0.5 rounded text-xs font-semibold">AI parse</span></div>
+    </div>
+    <div class="bg-white rounded-xl p-5 border-l-4 border-purple-500 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><i class="fas fa-globe text-purple-500 text-2xl"></i><div><p class="font-bold text-steel text-sm">Web Form</p><p class="text-xs text-gray-500">Structured Intake</p></div></div>
+      <p class="text-xs text-gray-600 leading-relaxed">Website inquiry form with pre-defined fields. Most structured data. Direct CRM injection via Make.com. Fastest to process.</p>
+      <div class="mt-3 flex gap-2"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO CRM</span><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">Direct route</span></div>
+    </div>
+    <div class="bg-white rounded-xl p-5 border-l-4 border-gray-400 shadow-sm">
+      <div class="flex items-center gap-3 mb-2"><i class="fas fa-phone text-gray-500 text-2xl"></i><div><p class="font-bold text-steel text-sm">Phone</p><p class="text-xs text-gray-500">Human Handoff — Not Automated</p></div></div>
+      <p class="text-xs text-gray-600 leading-relaxed">Received by BD/Sales team. Must be manually logged into CRM immediately. Follow-up then enters the automated workflow from Step 3 onward.</p>
+      <div class="mt-3 flex gap-2"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">MANUAL log</span><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">Then auto</span></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FULL PROCESS FLOW
+  ════════════════════════════════════════════════════════ -->
+
+  <h2 class="text-xl font-bold text-steel mb-6 flex items-center gap-3">
+    <span class="w-8 h-8 bg-steel rounded-lg flex items-center justify-center"><i class="fas fa-sitemap text-white text-sm"></i></span>
+    Phase 1 — Full Process Flow by Step
+  </h2>
+
+  <!-- STEP 1 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-steel px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">1</span>
+        <div>
+          <p class="text-white font-bold text-base">Inquiry Arrives</p>
+          <p class="text-white/60 text-xs">P-01 · Lead Capture & Qualification · Entry Point</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Trigger</span>
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO Capture</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-4 divide-x divide-gray-100">
+      <!-- WhatsApp -->
+      <div class="p-5 channel-wa">
+        <div class="flex items-center gap-2 mb-3"><i class="fab fa-whatsapp text-green-600"></i><p class="text-sm font-bold text-green-700">WhatsApp</p></div>
+        <div class="space-y-2 text-xs text-gray-700">
+          <div class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">→</span><p>Client sends message to business WhatsApp number in Arabic or English</p></div>
+          <div class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">→</span><p>Make.com WhatsApp webhook fires instantly on message receipt</p></div>
+          <div class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">→</span><p>Raw message, sender phone, timestamp, media flag captured</p></div>
+          <div class="flex gap-2"><span class="text-green-500 font-bold mt-0.5">→</span><p>Message queued in Make.com scenario for AI processing</p></div>
+        </div>
+        <div class="mt-3 p-2.5 bg-green-50 rounded-lg border border-green-100">
+          <p class="text-xs font-semibold text-green-700">Actor: Make.com + WhatsApp API</p>
+          <p class="text-xs text-gray-500 mt-0.5">Zero human involvement at this step</p>
+        </div>
+      </div>
+      <!-- Email -->
+      <div class="p-5 channel-email">
+        <div class="flex items-center gap-2 mb-3"><i class="fas fa-envelope text-blue-500"></i><p class="text-sm font-bold text-blue-700">Email</p></div>
+        <div class="space-y-2 text-xs text-gray-700">
+          <div class="flex gap-2"><span class="text-blue-500 font-bold mt-0.5">→</span><p>Client sends email to monitored inbox (e.g. inquiries@aluminumdevelopers.com)</p></div>
+          <div class="flex gap-2"><span class="text-blue-500 font-bold mt-0.5">→</span><p>Make.com email module polls inbox or uses IMAP/webhook trigger</p></div>
+          <div class="flex gap-2"><span class="text-blue-500 font-bold mt-0.5">→</span><p>Subject, body, sender, attachments flagged and captured</p></div>
+          <div class="flex gap-2"><span class="text-blue-500 font-bold mt-0.5">→</span><p>Attachments (drawings, specs) stored to Google Drive / CRM record</p></div>
+        </div>
+        <div class="mt-3 p-2.5 bg-blue-50 rounded-lg border border-blue-100">
+          <p class="text-xs font-semibold text-blue-700">Actor: Make.com + Email Module</p>
+          <p class="text-xs text-gray-500 mt-0.5">Attachments require human review in Step 4</p>
+        </div>
+      </div>
+      <!-- Web Form -->
+      <div class="p-5 channel-web">
+        <div class="flex items-center gap-2 mb-3"><i class="fas fa-globe text-purple-500"></i><p class="text-sm font-bold text-purple-700">Web Form</p></div>
+        <div class="space-y-2 text-xs text-gray-700">
+          <div class="flex gap-2"><span class="text-purple-500 font-bold mt-0.5">→</span><p>Client fills structured form on website: name, phone, product type, location, scope notes</p></div>
+          <div class="flex gap-2"><span class="text-purple-500 font-bold mt-0.5">→</span><p>Form submits directly to Make.com webhook (no email relay needed)</p></div>
+          <div class="flex gap-2"><span class="text-purple-500 font-bold mt-0.5">→</span><p>All fields pre-structured — no parsing required. Fastest path to CRM.</p></div>
+          <div class="flex gap-2"><span class="text-purple-500 font-bold mt-0.5">→</span><p>Immediately creates lead record in CRM with complete fields</p></div>
+        </div>
+        <div class="mt-3 p-2.5 bg-purple-50 rounded-lg border border-purple-100">
+          <p class="text-xs font-semibold text-purple-700">Actor: Make.com + Website Form</p>
+          <p class="text-xs text-gray-500 mt-0.5">Most complete data. Skips AI parsing step.</p>
+        </div>
+      </div>
+      <!-- Phone -->
+      <div class="p-5 channel-phone">
+        <div class="flex items-center gap-2 mb-3"><i class="fas fa-phone text-gray-500"></i><p class="text-sm font-bold text-gray-700">Phone</p></div>
+        <div class="space-y-2 text-xs text-gray-700">
+          <div class="flex gap-2"><span class="text-gray-400 font-bold mt-0.5">→</span><p>Client calls office or BD team mobile</p></div>
+          <div class="flex gap-2"><span class="text-orange-500 font-bold mt-0.5">!</span><p class="font-semibold text-orange-700">HUMAN STEP: BD/Sales team member answers and logs inquiry during or immediately after call</p></div>
+          <div class="flex gap-2"><span class="text-gray-400 font-bold mt-0.5">→</span><p>Team manually creates lead record in CRM using intake form or WhatsApp bot</p></div>
+          <div class="flex gap-2"><span class="text-gray-400 font-bold mt-0.5">→</span><p>Once logged, the record enters the automated pipeline from Step 2 onward</p></div>
+        </div>
+        <div class="mt-3 p-2.5 bg-orange-50 rounded-lg border border-orange-100">
+          <p class="text-xs font-semibold text-orange-700">Actor: BD/Sales Team (Manual)</p>
+          <p class="text-xs text-gray-500 mt-0.5">SLA: Must be logged within 30 min of call</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-purple-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">2</span>
+        <div>
+          <p class="text-white font-bold text-base">AI Classification & Intent Parsing</p>
+          <p class="text-white/60 text-xs">P-01 · OpenAI / ChatGPT · Applies to WhatsApp and Email only</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="ai-badge px-2.5 py-1 rounded-full text-xs font-semibold">AI — OpenAI</span>
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Orchestrates</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-3 gap-6 mb-5">
+        <div class="bg-purple-50 rounded-xl p-4 border border-purple-100">
+          <p class="text-xs font-bold text-purple-700 mb-2">What AI Extracts</p>
+          <ul class="space-y-1.5 text-xs text-gray-700">
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Intent: New inquiry / Follow-up / Complaint / Existing client</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Product type: Windows / Doors / Facade / Curtain Wall / Glass / Shop Front</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Project scale: Residential / Small commercial / Tower / Industrial</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Location: Riyadh / Qassim / Other / Unknown</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Urgency level: Urgent / Standard / Exploratory</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Language: Arabic / English / Mixed</li>
+            <li class="flex gap-2"><i class="fas fa-check text-purple-400 text-xs mt-0.5"></i>Contact name and phone (if mentioned in message)</li>
+          </ul>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-4 border border-gray-200">
+          <p class="text-xs font-bold text-gray-700 mb-2">Routing Logic (Make.com)</p>
+          <ul class="space-y-1.5 text-xs text-gray-700">
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-steel text-xs mt-0.5"></i>New inquiry → Create CRM lead → Route to BD Team</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-steel text-xs mt-0.5"></i>Existing client → Match to CRM record → Route to Account Owner</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-steel text-xs mt-0.5"></i>Complaint / issue → Flag and escalate to Operations Manager</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-steel text-xs mt-0.5"></i>Technical spec / drawing → Route to Technical Team</li>
+            <li class="flex gap-2"><i class="fas fa-arrow-right text-steel text-xs mt-0.5"></i>Unclear / low confidence → Flag for human review before routing</li>
+          </ul>
+        </div>
+        <div class="bg-yellow-50 rounded-xl p-4 border border-yellow-100">
+          <p class="text-xs font-bold text-yellow-800 mb-2">Human-in-the-Loop Checkpoint</p>
+          <ul class="space-y-1.5 text-xs text-gray-700">
+            <li class="flex gap-2"><span class="text-orange-500 font-bold mt-0.5">!</span>If AI confidence &lt; 80%, lead is flagged in dashboard as "Needs Review"</li>
+            <li class="flex gap-2"><span class="text-orange-500 font-bold mt-0.5">!</span>BD team reviews and manually corrects classification before routing continues</li>
+            <li class="flex gap-2"><span class="text-orange-500 font-bold mt-0.5">!</span>Correction improves AI accuracy over time via feedback loop</li>
+            <li class="flex gap-2"><i class="fas fa-clock text-yellow-600 text-xs mt-0.5"></i>SLA: Human review within 2 hours for flagged records</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200 text-xs text-gray-600">
+        <i class="fas fa-info-circle text-steel mt-0.5"></i>
+        <p><span class="font-semibold text-steel">Note:</span> Web Form submissions skip this step entirely — all fields are already structured. Phone calls skip AI parsing but BD team must manually fill equivalent fields when logging.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-green-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">3</span>
+        <div>
+          <p class="text-white font-bold text-base">Auto-Acknowledgement to Client</p>
+          <p class="text-white/60 text-xs">P-03 · Client Communication · Applies to all channels except Phone (manual)</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO — Instant</span>
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Sends</span>
+        <span class="ai-badge px-2.5 py-1 rounded-full text-xs font-semibold">AI Drafts Message</span>
+      </div>
+    </div>
+    <div class="p-6 grid grid-cols-4 gap-5">
+      <div class="channel-wa bg-green-50 rounded-xl p-4 border border-green-100">
+        <p class="text-xs font-bold text-green-700 mb-2"><i class="fab fa-whatsapp mr-1"></i>WhatsApp Response</p>
+        <p class="text-xs text-gray-600 leading-relaxed mb-2">Sent back to client via WhatsApp within seconds of inquiry receipt.</p>
+        <div class="bg-white rounded-lg p-3 border border-green-200 text-xs text-gray-700 italic">
+          "مرحباً [Name]! شكراً لتواصلك مع Aluminum Developers. استلمنا طلبك وسيتواصل معك فريقنا خلال 24 ساعة. رقم المرجع: [REF]"<br/><br/>
+          "Hello [Name]! Thank you for contacting Aluminum Developers. We have received your inquiry and our team will be in touch within 24 hours. Reference: [REF]"
+        </div>
+        <p class="text-xs text-gray-400 mt-2">Bilingual — Arabic first, English second</p>
+      </div>
+      <div class="channel-email bg-blue-50 rounded-xl p-4 border border-blue-100">
+        <p class="text-xs font-bold text-blue-700 mb-2"><i class="fas fa-envelope mr-1"></i>Email Reply</p>
+        <p class="text-xs text-gray-600 leading-relaxed mb-2">Formatted email reply with logo, reference number, and next steps.</p>
+        <div class="bg-white rounded-lg p-3 border border-blue-200 text-xs text-gray-700">
+          <strong>Subject:</strong> Inquiry Received — Ref [REF-XXXX]<br/><br/>
+          Dear [Name],<br/>Thank you for reaching out. We have received your inquiry regarding [product type] and logged it under reference [REF]. A member of our team will contact you within 24 hours to discuss your requirements.<br/><br/>
+          Regards, Aluminum Developers Team
+        </div>
+      </div>
+      <div class="channel-web bg-purple-50 rounded-xl p-4 border border-purple-100">
+        <p class="text-xs font-bold text-purple-700 mb-2"><i class="fas fa-globe mr-1"></i>Web Form Confirmation</p>
+        <p class="text-xs text-gray-600 leading-relaxed mb-2">On-screen confirmation + email receipt sent immediately on submission.</p>
+        <div class="bg-white rounded-lg p-3 border border-purple-200 text-xs text-gray-700">
+          <strong>On-screen:</strong> "Your inquiry has been submitted successfully. Reference: [REF]. We will contact you within 24 hours."<br/><br/>
+          <strong>Email receipt:</strong> Identical to Email channel template above, triggered by Make.com.
+        </div>
+        <p class="text-xs text-gray-400 mt-2">If phone number provided, WhatsApp confirmation also sent.</p>
+      </div>
+      <div class="channel-phone bg-orange-50 rounded-xl p-4 border border-orange-100">
+        <p class="text-xs font-bold text-orange-700 mb-2"><i class="fas fa-phone mr-1"></i>Phone — Manual</p>
+        <p class="text-xs text-gray-600 leading-relaxed mb-2">No automated acknowledgement. BD team verbally confirms during the call.</p>
+        <div class="flex gap-1.5 p-2.5 bg-orange-100 rounded-lg">
+          <span class="text-orange-500 font-bold text-xs mt-0.5">!</span>
+          <p class="text-xs text-orange-800 font-semibold">HUMAN: Team member must send manual WhatsApp or email confirmation after the call, including reference number.</p>
+        </div>
+        <p class="text-xs text-gray-400 mt-2">SLA: Confirmation sent within 1 hour of call.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-blue-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">4</span>
+        <div>
+          <p class="text-white font-bold text-base">Internal Routing & Lead Assignment</p>
+          <p class="text-white/60 text-xs">P-01 · Make.com Routes · BD / Technical Team Notified</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Routes</span>
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN Accepts</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Make.com Routing Rules</p>
+          <div class="space-y-2">
+            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 text-xs">
+              <i class="fas fa-arrow-right text-steel mt-0.5"></i>
+              <div><span class="font-semibold text-gray-800">New residential / villa inquiry</span><span class="text-gray-500"> → BD Team (Riyadh or Qassim based on location)</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 text-xs">
+              <i class="fas fa-arrow-right text-steel mt-0.5"></i>
+              <div><span class="font-semibold text-gray-800">Large commercial / curtain wall / facade</span><span class="text-gray-500"> → Senior BD + QS Team notified immediately</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 text-xs">
+              <i class="fas fa-arrow-right text-steel mt-0.5"></i>
+              <div><span class="font-semibold text-gray-800">Message includes drawings / specs attached</span><span class="text-gray-500"> → Technical Team flagged for review alongside BD</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 text-xs">
+              <i class="fas fa-arrow-right text-steel mt-0.5"></i>
+              <div><span class="font-semibold text-gray-800">Repeat client / known company name in CRM</span><span class="text-gray-500"> → Routed to original account owner</span></div>
+            </div>
+            <div class="flex items-start gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200 text-xs">
+              <i class="fas fa-exclamation-circle text-yellow-600 mt-0.5"></i>
+              <div><span class="font-semibold text-yellow-800">Unclassified / low-confidence AI result</span><span class="text-gray-500"> → Dashboard "Needs Review" queue. Ops Manager notified.</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Notification Sent to Assignee</p>
+          <div class="bg-green-50 rounded-xl p-4 border border-green-100 mb-4">
+            <p class="text-xs font-bold text-green-700 mb-2">WhatsApp notification to BD team member:</p>
+            <p class="text-xs text-gray-700 italic">"New inquiry assigned to you: [Client Name] — [Product Type] — [Location]. Reference [REF]. Open CRM to view details and confirm acceptance: [link]"</p>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-2 p-2.5 bg-gray-50 rounded-lg border border-gray-200"><span class="text-orange-500 font-bold mt-0.5">!</span><div><span class="font-semibold">HUMAN:</span> Assignee must accept the lead in CRM within 2 hours or it auto-escalates to manager.</div></div>
+            <div class="flex gap-2 p-2.5 bg-gray-50 rounded-lg border border-gray-200"><i class="fas fa-clock text-steel mt-0.5"></i><div>If no acceptance after 2h → Make.com triggers escalation WhatsApp to Operations Manager.</div></div>
+            <div class="flex gap-2 p-2.5 bg-gray-50 rounded-lg border border-gray-200"><i class="fas fa-check text-green-500 mt-0.5"></i><div>On acceptance: lead status updated to "Active — Qualifying" in CRM. Client tracker updated.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-gold px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">5</span>
+        <div>
+          <p class="text-white font-bold text-base">Lead Qualification & Data Enrichment</p>
+          <p class="text-white/60 text-xs">P-01 / P-05 · BD Team Lead · Collecting full scope before quoting</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN — BD Team</span>
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Tracks</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Required Information to Qualify Lead</p>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex gap-2 p-2 bg-red-50 rounded border border-red-100"><span class="text-red-500 font-bold">*</span><span><strong>Confirmed contact:</strong> Full name, phone, email, WhatsApp confirmed active</span></div>
+            <div class="flex gap-2 p-2 bg-red-50 rounded border border-red-100"><span class="text-red-500 font-bold">*</span><span><strong>Product scope:</strong> Exact product types, approximate quantities</span></div>
+            <div class="flex gap-2 p-2 bg-red-50 rounded border border-red-100"><span class="text-red-500 font-bold">*</span><span><strong>Site location:</strong> Riyadh / Qassim / exact address or coordinates</span></div>
+            <div class="flex gap-2 p-2 bg-yellow-50 rounded border border-yellow-100"><span class="text-yellow-600 font-bold">~</span><span><strong>Decision timeline:</strong> When quote is needed, project start date</span></div>
+            <div class="flex gap-2 p-2 bg-yellow-50 rounded border border-yellow-100"><span class="text-yellow-600 font-bold">~</span><span><strong>Budget indicator:</strong> Confirmed budget range or expectation</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><span class="text-gray-400 font-bold">○</span><span><strong>Drawings available?</strong> DWG / PDF / Photos of site</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><span class="text-gray-400 font-bold">○</span><span><strong>Consultant involved?</strong> Engineering / specification firm</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><span class="text-gray-400 font-bold">○</span><span><strong>Special finish / standards?</strong> Colour, profile, compliance requirement</span></div>
+          </div>
+          <p class="text-xs text-gray-400 mt-2"><span class="text-red-400 font-bold">*</span> Required to proceed · <span class="text-yellow-600 font-bold">~</span> Important · <span class="text-gray-400 font-bold">○</span> Helpful</p>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">BD Team Qualification Actions (by channel)</p>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-green-50 rounded-xl border-l-4 border-green-500">
+              <p class="font-bold text-green-700 mb-1"><i class="fab fa-whatsapp mr-1"></i>WhatsApp — BD replies with structured questions</p>
+              <p class="text-gray-600">AI drafts the clarification message. BD reviews and sends. Responses automatically logged in CRM by Make.com.</p>
+            </div>
+            <div class="p-3 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+              <p class="font-bold text-blue-700 mb-1"><i class="fas fa-envelope mr-1"></i>Email — BD replies requesting missing info</p>
+              <p class="text-gray-600">BD sends email with qualification checklist. Replies monitored by Make.com. Attachments stored to CRM record.</p>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-xl border-l-4 border-purple-500">
+              <p class="font-bold text-purple-700 mb-1"><i class="fas fa-globe mr-1"></i>Web Form — Usually pre-qualified</p>
+              <p class="text-gray-600">If form was complete, may proceed directly to Step 6. If gaps exist, BD contacts via preferred channel.</p>
+            </div>
+            <div class="p-3 bg-orange-50 rounded-xl border-l-4 border-orange-400">
+              <p class="font-bold text-orange-700 mb-1"><i class="fas fa-phone mr-1"></i>Phone — BD follows up with call or WhatsApp</p>
+              <p class="text-gray-600">After initial call, BD sends qualification checklist via WhatsApp. Client fills or responds before technical review.</p>
+            </div>
+          </div>
+          <div class="mt-3 p-3 bg-steel/5 rounded-xl border border-steel/10 text-xs">
+            <p class="font-semibold text-steel mb-1">CRM Status at this step: "Qualifying"</p>
+            <p class="text-gray-600">If all required fields collected → status moves to "Qualified". Make.com triggers Step 6 notification to Technical Team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-indigo-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">6</span>
+        <div>
+          <p class="text-white font-bold text-base">Technical Clarification & Measurement</p>
+          <p class="text-white/60 text-xs">P-05 · Technical Team Lead · Site visit or drawing review required</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN — Tech Team</span>
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Notifies</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-3 gap-5">
+        <div class="bg-indigo-50 rounded-xl p-4 border border-indigo-100">
+          <p class="text-xs font-bold text-indigo-700 mb-3">What Technical Team Reviews</p>
+          <ul class="space-y-1.5 text-xs text-gray-700">
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Architectural drawings (DWG / PDF)</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Site dimensions and measurements</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Structural opening details</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Specification requirements (profile, glass type, finish)</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Consultant or engineer spec documents</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Site conditions and access constraints</li>
+            <li class="flex gap-2"><i class="fas fa-check text-indigo-400 mt-0.5"></i>Applicable standards or compliance needs</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-steel mb-3">Output of This Step</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200 flex gap-2"><i class="fas fa-file-alt text-steel mt-0.5"></i><span>Technical summary document uploaded to CRM record</span></div>
+            <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200 flex gap-2"><i class="fas fa-ruler-combined text-steel mt-0.5"></i><span>Confirmed dimensions and quantities for LogiKal input</span></div>
+            <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200 flex gap-2"><i class="fas fa-clipboard-list text-steel mt-0.5"></i><span>Technical checklist completed and signed off</span></div>
+            <div class="p-2.5 bg-green-50 rounded-lg border border-green-200 flex gap-2"><i class="fas fa-check-circle text-green-500 mt-0.5"></i><span>Status updated: "Technical Complete — Ready to Quote"</span></div>
+            <div class="p-2.5 bg-green-50 rounded-lg border border-green-200 flex gap-2"><i class="fas fa-bell text-green-500 mt-0.5"></i><span>Make.com notifies QS/Estimating Team to begin Step 7</span></div>
+          </div>
+          <div class="mt-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200 text-xs">
+            <p class="font-semibold text-yellow-800 mb-1">Site Visit Required?</p>
+            <p class="text-gray-600">If drawings are unavailable or insufficient, Technical Team arranges site visit. Booking confirmed by WhatsApp to client. Visit details logged in CRM.</p>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-steel mb-3">Channel-Specific Notes</p>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-green-50 rounded-lg border-l-2 border-green-500">
+              <p class="font-semibold text-green-700">WhatsApp</p>
+              <p class="text-gray-600 mt-0.5">Client sends photos or drawings via WhatsApp. Auto-saved to CRM. Technical Team reviews from record.</p>
+            </div>
+            <div class="p-3 bg-blue-50 rounded-lg border-l-2 border-blue-500">
+              <p class="font-semibold text-blue-700">Email</p>
+              <p class="text-gray-600 mt-0.5">Attachments from original email already in CRM. Tech Team requests additional info by email if needed.</p>
+            </div>
+            <div class="p-3 bg-purple-50 rounded-lg border-l-2 border-purple-500">
+              <p class="font-semibold text-purple-700">Web Form</p>
+              <p class="text-gray-600 mt-0.5">Form may include file upload. If not, Tech Team sends WhatsApp request for drawings after qualification.</p>
+            </div>
+            <div class="p-3 bg-orange-50 rounded-lg border-l-2 border-orange-400">
+              <p class="font-semibold text-orange-700">Phone</p>
+              <p class="text-gray-600 mt-0.5">Tech Team arranges follow-up call or site visit. All findings logged manually into CRM before proceeding.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-amber-600 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">7</span>
+        <div>
+          <p class="text-white font-bold text-base">Quotation Preparation — LogiKal & BOQ</p>
+          <p class="text-white/60 text-xs">P-02 · QS / Estimating Team · Orgadata LogiKal + Make.com</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN — QS Team</span>
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO BOQ Template</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-3 gap-6">
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Orgadata LogiKal Process</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex gap-2"><span class="font-bold text-amber-700 w-5">1.</span><span>QS team opens LogiKal and creates new project file linked to CRM reference</span></div>
+            <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex gap-2"><span class="font-bold text-amber-700 w-5">2.</span><span>Technical dimensions from Step 6 entered: openings, profiles, glass type, hardware</span></div>
+            <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex gap-2"><span class="font-bold text-amber-700 w-5">3.</span><span>LogiKal calculates BOM: aluminum profiles, glass units, seals, fixings, hardware</span></div>
+            <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex gap-2"><span class="font-bold text-amber-700 w-5">4.</span><span>QS applies current material rates and labour coefficients to generate cost breakdown</span></div>
+            <div class="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex gap-2"><span class="font-bold text-amber-700 w-5">5.</span><span>Margins and overhead applied. Final price reviewed before export.</span></div>
+            <div class="p-2.5 bg-green-50 rounded-lg border border-green-200 flex gap-2"><span class="font-bold text-green-700 w-5">6.</span><span>BOQ exported and attached to CRM quote record. Status: "BOM Complete"</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">BOQ / Quote Structure</p>
+          <div class="space-y-1.5 text-xs text-gray-700">
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><i class="fas fa-list text-steel mt-0.5"></i><span>Line items: product, description, qty, unit, rate (SAR), total (SAR)</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><i class="fas fa-plus text-steel mt-0.5"></i><span>Transport, installation, QA/commissioning as separate line items</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><i class="fas fa-percent text-steel mt-0.5"></i><span>Subtotal → VAT 15% → Total including VAT</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><i class="fas fa-calendar text-steel mt-0.5"></i><span>Delivery timeline, validity period (30 days), payment terms</span></div>
+            <div class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200"><i class="fas fa-file-pdf text-steel mt-0.5"></i><span>Generated as PDF using company branded template via Make.com</span></div>
+          </div>
+          <div class="mt-3 p-3 bg-red-50 rounded-lg border border-red-200 text-xs">
+            <p class="font-semibold text-red-700 mb-1">Phase 1 Integration Note</p>
+            <p class="text-gray-600">LogiKal-to-Make.com direct API integration is <strong>Phase 4</strong> of the roadmap. In Phase 1, QS team manually exports BOQ from LogiKal and uploads to CRM. Make.com then picks up the file and continues the workflow.</p>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Internal Approval Workflow</p>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 bg-yellow-50 rounded-xl border border-yellow-200">
+              <div class="flex items-center gap-2 mb-1"><div class="w-6 h-6 rounded-full bg-yellow-400 flex items-center justify-center text-white font-bold text-xs">1</div><p class="font-bold text-yellow-800">QS / Estimator Review</p></div>
+              <p class="text-gray-600">Completes LogiKal BOM and verifies all costs. Marks quote "Ready for Review" in CRM. Make.com notifies next approver.</p>
+            </div>
+            <div class="p-3 bg-orange-50 rounded-xl border border-orange-200">
+              <div class="flex items-center gap-2 mb-1"><div class="w-6 h-6 rounded-full bg-orange-400 flex items-center justify-center text-white font-bold text-xs">2</div><p class="font-bold text-orange-800">Sales Manager Sign-off</p></div>
+              <p class="text-gray-600">Reviews commercial terms, margin, and client relationship factors. Approves or requests revision. Notified via WhatsApp.</p>
+            </div>
+            <div class="p-3 bg-red-50 rounded-xl border border-red-200">
+              <div class="flex items-center gap-2 mb-1"><div class="w-6 h-6 rounded-full bg-red-400 flex items-center justify-center text-white font-bold text-xs">3</div><p class="font-bold text-red-700">Director Sign-off (if &gt; threshold)</p></div>
+              <p class="text-gray-600">Required for quotes above SAR 500,000 or strategic clients. Triggered automatically by Make.com based on quote value.</p>
+            </div>
+            <div class="p-3 bg-green-50 rounded-xl border border-green-200">
+              <div class="flex items-center gap-2 mb-1"><i class="fas fa-check-circle text-green-500"></i><p class="font-bold text-green-700">Approved → Step 8</p></div>
+              <p class="text-gray-600">Status: "Approved — Ready to Send". Make.com triggers PDF generation and delivery workflow.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-teal-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">8</span>
+        <div>
+          <p class="text-white font-bold text-base">PDF Quote Delivery to Client</p>
+          <p class="text-white/60 text-xs">P-02 / P-03 · Make.com Delivers · Via original inquiry channel</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO Delivery</span>
+        <span class="make-badge px-2.5 py-1 rounded-full text-xs font-semibold">MAKE Sends PDF</span>
+      </div>
+    </div>
+    <div class="p-6 grid grid-cols-4 gap-5">
+      <div class="channel-wa bg-green-50 rounded-xl p-4 border border-green-100">
+        <p class="text-xs font-bold text-green-700 mb-2"><i class="fab fa-whatsapp mr-1"></i>WhatsApp Delivery</p>
+        <div class="space-y-1.5 text-xs text-gray-700">
+          <div class="flex gap-1.5"><i class="fas fa-check text-green-500 mt-0.5 text-xs"></i><span>PDF attached to WhatsApp message</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-green-500 mt-0.5 text-xs"></i><span>Personalised message in Arabic/English</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-green-500 mt-0.5 text-xs"></i><span>Quote reference and validity period stated</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-green-500 mt-0.5 text-xs"></i><span>CTA: "Reply to confirm or request changes"</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-green-500 mt-0.5 text-xs"></i><span>Delivery status tracked in CRM</span></div>
+        </div>
+      </div>
+      <div class="channel-email bg-blue-50 rounded-xl p-4 border border-blue-100">
+        <p class="text-xs font-bold text-blue-700 mb-2"><i class="fas fa-envelope mr-1"></i>Email Delivery</p>
+        <div class="space-y-1.5 text-xs text-gray-700">
+          <div class="flex gap-1.5"><i class="fas fa-check text-blue-500 mt-0.5 text-xs"></i><span>Branded email with PDF attached</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-blue-500 mt-0.5 text-xs"></i><span>Professional subject line with quote ref</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-blue-500 mt-0.5 text-xs"></i><span>Key commercial terms in email body</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-blue-500 mt-0.5 text-xs"></i><span>Reply-to set to assigned BD email</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-blue-500 mt-0.5 text-xs"></i><span>Read receipt requested via Make.com</span></div>
+        </div>
+      </div>
+      <div class="channel-web bg-purple-50 rounded-xl p-4 border border-purple-100">
+        <p class="text-xs font-bold text-purple-700 mb-2"><i class="fas fa-globe mr-1"></i>Web Form Origin</p>
+        <div class="space-y-1.5 text-xs text-gray-700">
+          <div class="flex gap-1.5"><i class="fas fa-check text-purple-500 mt-0.5 text-xs"></i><span>Quote sent via Email (primary) + WhatsApp (if phone provided)</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-purple-500 mt-0.5 text-xs"></i><span>Follows the same templates as Email channel</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-purple-500 mt-0.5 text-xs"></i><span>CRM portal link included for self-service status tracking</span></div>
+        </div>
+      </div>
+      <div class="channel-phone bg-orange-50 rounded-xl p-4 border border-orange-100">
+        <p class="text-xs font-bold text-orange-700 mb-2"><i class="fas fa-phone mr-1"></i>Phone Origin</p>
+        <div class="space-y-1.5 text-xs text-gray-700">
+          <div class="flex gap-2"><span class="text-orange-500 font-bold">!</span><span class="font-semibold">BD team notified to call client first</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-orange-500 mt-0.5 text-xs"></i><span>Then sends PDF via WhatsApp or email per client preference</span></div>
+          <div class="flex gap-1.5"><i class="fas fa-check text-orange-500 mt-0.5 text-xs"></i><span>Call outcome logged. Make.com continues automated follow-up from here.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-5 overflow-hidden">
+    <div class="bg-orange-600 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">9</span>
+        <div>
+          <p class="text-white font-bold text-base">Follow-up Cycle — Awaiting Client Decision</p>
+          <p class="text-white/60 text-xs">P-03 / P-04 · Automated cadence + Human escalation</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO Day 1 & Day 3</span>
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN Day 3+ Escalation</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 gap-6">
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Automated Follow-up Sequence (Make.com)</p>
+          <div class="space-y-3">
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white font-bold text-xs">D+1</div><div class="w-0.5 bg-gray-200 flex-1 mt-1"></div></div>
+              <div class="flex-1 pb-3">
+                <p class="text-xs font-bold text-gray-800">Day After Quote Sent — Auto WhatsApp</p>
+                <p class="text-xs text-gray-600 mt-0.5">Friendly check-in. AI drafts message. Sent automatically via Make.com at 9:00 AM. CRM status: "Follow-up 1 Sent".</p>
+                <div class="mt-1.5 flex gap-2"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE AUTO</span><span class="ai-badge px-2 py-0.5 rounded text-xs font-semibold">AI Draft</span></div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white font-bold text-xs">D+3</div><div class="w-0.5 bg-gray-200 flex-1 mt-1"></div></div>
+              <div class="flex-1 pb-3">
+                <p class="text-xs font-bold text-gray-800">Day 3 — Escalation Alert + Auto Follow-up</p>
+                <p class="text-xs text-gray-600 mt-0.5">Second auto follow-up sent. Operations Manager notified. BD Manager flagged for personal outreach. Dashboard alert triggered.</p>
+                <div class="mt-1.5 flex gap-2"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE AUTO</span><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN Alert</span></div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold text-xs">D+5</div><div class="w-0.5 bg-gray-200 flex-1 mt-1"></div></div>
+              <div class="flex-1 pb-3">
+                <p class="text-xs font-bold text-gray-800">Day 5 — BD Manager Personal Call</p>
+                <p class="text-xs text-gray-600 mt-0.5">Automated task assigned to BD Manager: personal phone call required. Outcome logged. Make.com resumes sequence based on response.</p>
+                <div class="mt-1.5 flex gap-2"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN Required</span></div>
+              </div>
+            </div>
+            <div class="flex gap-3">
+              <div class="flex flex-col items-center"><div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white font-bold text-xs">D+7</div></div>
+              <div class="flex-1">
+                <p class="text-xs font-bold text-gray-800">Day 7 — Final Follow-up or Quote Expiry Review</p>
+                <p class="text-xs text-gray-600 mt-0.5">Make.com sends final message with offer to adjust scope or timeline. If no response after 14 days, lead status moves to "Dormant" — not Lost.</p>
+                <div class="mt-1.5 flex gap-2"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE AUTO</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Possible Outcomes at this Stage</p>
+          <div class="space-y-3 text-xs">
+            <div class="p-4 bg-green-50 rounded-xl border border-green-200">
+              <div class="flex items-center gap-2 mb-2"><i class="fas fa-check-circle text-green-500 text-lg"></i><p class="font-bold text-green-700 text-sm">Client Accepts Quote → Step 10</p></div>
+              <p class="text-gray-600">Client replies with approval. BD team confirms. Make.com updates CRM to "Won — Awaiting Deposit". Phase 4 (Order Confirmation) begins. Handoff notification sent to Finance and Operations.</p>
+            </div>
+            <div class="p-4 bg-yellow-50 rounded-xl border border-yellow-200">
+              <div class="flex items-center gap-2 mb-2"><i class="fas fa-edit text-yellow-600 text-lg"></i><p class="font-bold text-yellow-800 text-sm">Client Requests Revision</p></div>
+              <p class="text-gray-600">Client requests scope change, price adjustment, or alternative product. BD logs revision request. Returns to Step 7 (QS revisits LogiKal). New quote version issued.</p>
+            </div>
+            <div class="p-4 bg-orange-50 rounded-xl border border-orange-200">
+              <div class="flex items-center gap-2 mb-2"><i class="fas fa-clock text-orange-500 text-lg"></i><p class="font-bold text-orange-700 text-sm">No Response — Dormant</p></div>
+              <p class="text-gray-600">After 14 days with no response despite follow-up sequence. Status: "Dormant". Not marked as lost. Make.com schedules reactivation check at 30 and 60 days.</p>
+            </div>
+            <div class="p-4 bg-red-50 rounded-xl border border-red-200">
+              <div class="flex items-center gap-2 mb-2"><i class="fas fa-times-circle text-red-500 text-lg"></i><p class="font-bold text-red-700 text-sm">Client Declines — Lost</p></div>
+              <p class="text-gray-600">Client explicitly declines. BD logs reason: price / competitor / project cancelled / not proceeding. Status: "Lost". Reason captured for analytics. CRM record archived.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 10 -->
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-8 overflow-hidden">
+    <div class="bg-green-700 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="w-9 h-9 bg-white/20 rounded-xl flex items-center justify-center text-white font-bold text-base">10</span>
+        <div>
+          <p class="text-white font-bold text-base">Order Confirmation & Phase Handoff</p>
+          <p class="text-white/60 text-xs">P-04 · Phase 1 Complete · Handoff to Phase 2 (Design / Production)</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <span class="auto-badge px-2.5 py-1 rounded-full text-xs font-semibold">AUTO Handoff</span>
+        <span class="human-badge px-2.5 py-1 rounded-full text-xs font-semibold">HUMAN Confirms</span>
+      </div>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-3 gap-6 text-xs">
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">What Triggers Order Confirmation</p>
+          <div class="space-y-2">
+            <div class="p-2.5 bg-green-50 rounded-lg border border-green-200 flex gap-2"><i class="fab fa-whatsapp text-green-600 mt-0.5"></i><span>Client sends WhatsApp confirmation message</span></div>
+            <div class="p-2.5 bg-blue-50 rounded-lg border border-blue-200 flex gap-2"><i class="fas fa-envelope text-blue-500 mt-0.5"></i><span>Client replies to quote email with acceptance</span></div>
+            <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200 flex gap-2"><i class="fas fa-file-signature text-gray-500 mt-0.5"></i><span>Signed quotation document returned</span></div>
+            <div class="p-2.5 bg-gray-50 rounded-lg border border-gray-200 flex gap-2"><i class="fas fa-phone text-gray-500 mt-0.5"></i><span>Verbal confirmation on call (BD must log immediately)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Make.com Handoff Actions</p>
+          <div class="space-y-2">
+            <div class="p-2.5 bg-steel/5 rounded-lg border border-steel/10 flex gap-2"><i class="fas fa-check text-steel mt-0.5"></i><span>CRM status updated: "Won — Order Confirmed"</span></div>
+            <div class="p-2.5 bg-steel/5 rounded-lg border border-steel/10 flex gap-2"><i class="fas fa-check text-steel mt-0.5"></i><span>Finance team notified: deposit invoice to be issued</span></div>
+            <div class="p-2.5 bg-steel/5 rounded-lg border border-steel/10 flex gap-2"><i class="fas fa-check text-steel mt-0.5"></i><span>Technical/Design team notified: Phase 2 begins</span></div>
+            <div class="p-2.5 bg-steel/5 rounded-lg border border-steel/10 flex gap-2"><i class="fas fa-check text-steel mt-0.5"></i><span>Project record created for Phase 5 (Design/Shop Drawings)</span></div>
+            <div class="p-2.5 bg-steel/5 rounded-lg border border-steel/10 flex gap-2"><i class="fas fa-check text-steel mt-0.5"></i><span>Management dashboard: Win recorded, pipeline updated</span></div>
+            <div class="p-2.5 bg-gold/10 rounded-lg border border-gold/20 flex gap-2"><i class="fas fa-chart-bar text-gold mt-0.5"></i><span>Win reason and source channel logged for reporting (P-12)</span></div>
+          </div>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-steel mb-3">Phase 1 Completion Checklist</p>
+          <div class="space-y-1.5">
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" checked /><span>Client confirmed order in writing</span></label>
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" checked /><span>Approved quote version archived in CRM</span></label>
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" /><span>Deposit payment terms agreed</span></label>
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" /><span>Project timeline confirmed with client</span></label>
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" /><span>Technical team briefed with confirmed scope</span></label>
+            <label class="flex gap-2 p-2 bg-gray-50 rounded border border-gray-200 cursor-pointer hover:bg-green-50"><input type="checkbox" class="accent-green-600 mt-0.5" /><span>Handoff to Phase 2 confirmed in system</span></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS SUMMARY TABLE -->
+  <h2 class="text-xl font-bold text-steel mb-4 flex items-center gap-3">
+    <span class="w-8 h-8 bg-steel rounded-lg flex items-center justify-center"><i class="fas fa-table text-white text-sm"></i></span>
+    Phase 1 — Process × Channel Summary Matrix
+  </h2>
+  <div class="bg-white rounded-2xl border border-gray-100 shadow-sm mb-8 overflow-hidden">
+    <table class="w-full text-xs">
+      <thead>
+        <tr class="bg-steel text-white">
+          <th class="text-left px-4 py-3 font-semibold w-48">Process Step</th>
+          <th class="text-left px-4 py-3 font-semibold w-24">Process ID</th>
+          <th class="text-center px-4 py-3 font-semibold"><i class="fab fa-whatsapp mr-1"></i>WhatsApp</th>
+          <th class="text-center px-4 py-3 font-semibold"><i class="fas fa-envelope mr-1"></i>Email</th>
+          <th class="text-center px-4 py-3 font-semibold"><i class="fas fa-globe mr-1"></i>Web Form</th>
+          <th class="text-center px-4 py-3 font-semibold"><i class="fas fa-phone mr-1"></i>Phone</th>
+          <th class="text-left px-4 py-3 font-semibold w-32">Actor</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-50">
+        <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-semibold text-gray-800">1. Inquiry Arrives</td><td class="px-4 py-3 text-gray-500">P-01</td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">Make.com / BD</td></tr>
+        <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-3 font-semibold text-gray-800">2. AI Classification</td><td class="px-4 py-3 text-gray-500">P-01</td><td class="px-4 py-3 text-center"><span class="ai-badge px-2 py-0.5 rounded text-xs font-semibold">AI</span></td><td class="px-4 py-3 text-center"><span class="ai-badge px-2 py-0.5 rounded text-xs font-semibold">AI</span></td><td class="px-4 py-3 text-center"><span class="text-gray-400 text-xs">Skipped</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">OpenAI / BD</td></tr>
+        <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-semibold text-gray-800">3. Auto-Acknowledgement</td><td class="px-4 py-3 text-gray-500">P-03</td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">Make.com / BD</td></tr>
+        <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-3 font-semibold text-gray-800">4. Internal Routing</td><td class="px-4 py-3 text-gray-500">P-01</td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-gray-600">Make.com</td></tr>
+        <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-semibold text-gray-800">5. Lead Qualification</td><td class="px-4 py-3 text-gray-500">P-01 / P-05</td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">PARTIAL</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">BD Team</td></tr>
+        <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-3 font-semibold text-gray-800">6. Technical Clarification</td><td class="px-4 py-3 text-gray-500">P-05</td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">Tech Team</td></tr>
+        <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-semibold text-gray-800">7. Quotation (LogiKal)</td><td class="px-4 py-3 text-gray-500">P-02</td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">QS Team</td></tr>
+        <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-3 font-semibold text-gray-800">8. PDF Quote Delivery</td><td class="px-4 py-3 text-gray-500">P-02 / P-03</td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">Make.com / BD</td></tr>
+        <tr class="hover:bg-gray-50"><td class="px-4 py-3 font-semibold text-gray-800">9. Follow-up Cycle</td><td class="px-4 py-3 text-gray-500">P-03 / P-04</td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO+H</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO+H</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO+H</span></td><td class="px-4 py-3 text-center"><span class="auto-badge px-2 py-0.5 rounded text-xs font-semibold">AUTO+H</span></td><td class="px-4 py-3 text-gray-600">Make.com + BD Mgr</td></tr>
+        <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-3 font-semibold text-gray-800">10. Order Confirmation</td><td class="px-4 py-3 text-gray-500">P-04</td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="make-badge px-2 py-0.5 rounded text-xs font-semibold">MAKE</span></td><td class="px-4 py-3 text-center"><span class="human-badge px-2 py-0.5 rounded text-xs font-semibold">HUMAN</span></td><td class="px-4 py-3 text-gray-600">Make.com / BD</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FOOTER NOTE -->
+  <div class="bg-steel rounded-2xl p-6 text-white">
+    <div class="grid grid-cols-3 gap-6">
+      <div>
+        <p class="text-xs font-bold text-gold mb-2">Document Status</p>
+        <p class="text-xs text-white/70">Version 2.0 — Post Workshop Response Memorandum (27 March 2026). Supersedes all previous drafts. Validated by ALUMINUM DEVELOPERS team.</p>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-gold mb-2">Pending Confirmations</p>
+        <ul class="text-xs text-white/70 space-y-1">
+          <li>• Named product owner / 3 ownership roles</li>
+          <li>• CRM tool selection for Phase 1</li>
+          <li>• Daily inquiry volume (for workflow sizing)</li>
+          <li>• Finance system integration scope</li>
+          <li>• Data residency / hosting requirements</li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-bold text-gold mb-2">Next Steps</p>
+        <ul class="text-xs text-white/70 space-y-1">
+          <li>1. Workshop to confirm 6 open items</li>
+          <li>2. Select and set up Phase 1 CRM</li>
+          <li>3. Build first Make.com scenario (WA intake)</li>
+          <li>4. Test with one real inquiry end-to-end</li>
+          <li>5. Iterate before wider rollout</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-4 pt-4 border-t border-white/10 flex justify-between text-xs text-white/30">
+      <span>ALUMINUM DEVELOPERS · Hybrid AI Automation Programme · Phase 1 Process Documentation</span>
+      <span>Confidential — Internal Use and Automation Consultant Review Only</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

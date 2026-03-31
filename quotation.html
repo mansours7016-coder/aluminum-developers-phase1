@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quotation — Aluminum Developers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{colors:{steel:'#162D4E','steel-mid':'#1F4070','steel-light':'#2C5F9A',gold:'#D4922A'},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <style>*{box-sizing:border-box;}body{font-family:'Inter',system-ui,sans-serif;}</style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body class="bg-gray-50 flex min-h-screen">
+
+<aside class="w-60 bg-steel min-h-screen fixed flex flex-col">
+  <div class="px-5 py-5 border-b border-white/10">
+    <div class="flex items-center gap-3"><div class="w-9 h-9 bg-gold rounded-lg flex items-center justify-center"><i class="fas fa-layer-group text-white text-sm"></i></div><div><p class="text-white font-bold text-sm">ALUMINUM</p><p class="text-white font-bold text-sm">DEVELOPERS</p></div></div>
+    <p class="text-white/30 text-xs mt-1">AI Automation · Phase 1</p>
+  </div>
+  <nav class="flex-1 px-3 py-4 space-y-1">
+    <p class="text-white/30 text-xs font-semibold uppercase tracking-widest px-3 mb-2">Phase 1 Workflow</p>
+    <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5"><i class="fas fa-chart-line w-4"></i>Dashboard</a>
+    <a href="inquiry.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5"><i class="fas fa-inbox w-4"></i>Inquiry Intake</a>
+    <a href="pipeline.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5"><i class="fas fa-filter w-4"></i>Lead Pipeline</a>
+    <a href="quotation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white text-sm bg-gold/15 border-l-2 border-gold font-semibold"><i class="fas fa-file-invoice w-4 text-gold"></i>Quotations</a>
+    <a href="communications.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 text-sm hover:bg-white/5"><i class="fas fa-comments w-4"></i>Communications</a>
+  </nav>
+  <div class="px-4 py-4 border-t border-white/10"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-steel-light flex items-center justify-center text-white text-xs font-bold">OM</div><div><p class="text-white text-xs font-medium">Ops Manager</p><p class="text-white/40 text-xs">Riyadh Office</p></div></div></div>
+</aside>
+
+<main class="ml-60 flex-1">
+  <header class="bg-white border-b border-gray-200 px-8 py-4 sticky top-0 z-20 flex items-center justify-between">
+    <div>
+      <div class="flex items-center gap-3"><h1 class="text-xl font-bold text-steel">Quotation — QT-2026-0047</h1><span class="px-3 py-1 bg-red-100 text-red-600 rounded-full text-xs font-semibold border border-red-200">⚠ Overdue</span></div>
+      <p class="text-sm text-gray-500">Al-Noor Contracting · Curtain Wall System · P-02 Proposal & Quotation</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="px-4 py-2 bg-gray-100 rounded-lg text-sm text-gray-600 hover:bg-gray-200"><i class="fas fa-download mr-1"></i>Save PDF</button>
+      <button class="px-4 py-2 bg-gold hover:bg-gold/90 text-white rounded-lg text-sm font-semibold"><i class="fas fa-paper-plane mr-1"></i>Send PDF to Client</button>
+    </div>
+  </header>
+
+  <div class="p-8">
+    <!-- Workflow Progress -->
+    <div class="bg-white rounded-xl p-5 mb-6 shadow-sm border border-gray-100">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-green-500 flex items-center justify-center"><i class="fas fa-check text-white text-sm"></i></div><div><p class="text-xs font-semibold text-green-700">Inquiry Received</p><p class="text-xs text-gray-400">P-01</p></div></div>
+        <div class="flex-1 h-0.5 bg-green-300 mx-3"></div>
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-green-500 flex items-center justify-center"><i class="fas fa-check text-white text-sm"></i></div><div><p class="text-xs font-semibold text-green-700">Technical Review</p><p class="text-xs text-gray-400">P-05</p></div></div>
+        <div class="flex-1 h-0.5 bg-yellow-300 mx-3"></div>
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-gold flex items-center justify-center text-white font-bold text-sm">3</div><div><p class="text-xs font-semibold text-gold">LogiKal Config</p><p class="text-xs text-gray-400">P-02 · Active</p></div></div>
+        <div class="flex-1 h-0.5 bg-gray-200 mx-3"></div>
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 font-bold text-sm">4</div><div><p class="text-xs font-semibold text-gray-400">Internal Approval</p><p class="text-xs text-gray-300">P-02</p></div></div>
+        <div class="flex-1 h-0.5 bg-gray-200 mx-3"></div>
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 font-bold text-sm">5</div><div><p class="text-xs font-semibold text-gray-400">PDF Sent</p><p class="text-xs text-gray-300">P-03</p></div></div>
+        <div class="flex-1 h-0.5 bg-gray-200 mx-3"></div>
+        <div class="flex items-center gap-2"><div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 font-bold text-sm">6</div><div><p class="text-xs font-semibold text-gray-400">Awaiting Confirm.</p><p class="text-xs text-gray-300">P-04</p></div></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-5 gap-6">
+      <!-- Left: Quote Details + LogiKal -->
+      <div class="col-span-2 space-y-5">
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+          <h2 class="font-bold text-steel text-sm mb-4">Quote Details</h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Reference</span><span class="font-semibold text-gray-800">QT-2026-0047</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Client</span><span class="font-semibold text-gray-800">Al-Noor Contracting</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Contact</span><span class="text-gray-700">Eng. Sami Al-Noor</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">WhatsApp</span><span class="text-gray-700">+966 55 XXX XXXX</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Project</span><span class="text-gray-700 text-right max-w-36">Curtain Wall — Commercial Tower</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Location</span><span class="text-gray-700">Qassim — Buraydah</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Scope</span><span class="text-gray-700 text-right max-w-36">Full CW + glazing, 8 floors</span></div>
+            <div class="flex justify-between py-2 border-b border-gray-50"><span class="text-gray-400 font-semibold">Inquiry Date</span><span class="text-gray-700">25 March 2026</span></div>
+            <div class="flex justify-between py-2"><span class="text-gray-400 font-semibold">Required By</span><span class="font-bold text-red-500">30 March 2026 ⚠</span></div>
+          </div>
+        </div>
+
+        <!-- LogiKal Status -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-steel/10 bg-steel/[0.02]">
+          <div class="flex items-center justify-between mb-3"><h2 class="font-bold text-steel text-sm">Orgadata LogiKal</h2><span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-semibold">In Progress</span></div>
+          <p class="text-xs text-gray-500 mb-1">File: <span class="font-medium text-gray-700">CW-Tower-QT047.lk</span></p>
+          <p class="text-xs text-gray-500 mb-3">BOM configured: <span class="font-semibold text-gray-700">14 of 22 items</span></p>
+          <div class="w-full bg-gray-100 rounded-full h-2 mb-1"><div class="bg-gold h-2 rounded-full" style="width:64%"></div></div>
+          <div class="flex justify-between text-xs mb-4"><span class="text-gray-400">64% complete</span><span class="font-semibold text-gold">Est. tomorrow</span></div>
+          <button class="text-xs font-semibold text-steel-light hover:underline"><i class="fas fa-external-link-alt mr-1"></i>Open in LogiKal →</button>
+        </div>
+
+        <!-- Approval Workflow -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+          <h2 class="font-bold text-steel text-sm mb-4">Internal Approval — P-02</h2>
+          <div class="space-y-3">
+            <div class="flex items-center gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-100">
+              <div class="w-8 h-8 rounded-full bg-yellow-200 flex items-center justify-center"><i class="fas fa-user text-yellow-700 text-xs"></i></div>
+              <div class="flex-1"><p class="text-xs font-semibold text-gray-800">QS / Estimator</p><p class="text-xs text-yellow-600 font-medium">Reviewing</p></div>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 opacity-50">
+              <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"><i class="fas fa-user text-gray-400 text-xs"></i></div>
+              <div class="flex-1"><p class="text-xs font-semibold text-gray-500">Sales Manager</p><p class="text-xs text-gray-400">Pending</p></div>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-200 opacity-50">
+              <div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center"><i class="fas fa-user-tie text-gray-400 text-xs"></i></div>
+              <div class="flex-1"><p class="text-xs font-semibold text-gray-500">Director Sign-off</p><p class="text-xs text-gray-400">Pending</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: BOQ -->
+      <div class="col-span-3 bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-5 border-b border-gray-100 flex items-center justify-between">
+          <div><h2 class="font-bold text-steel text-base">Bill of Quantities — Draft</h2><p class="text-xs text-gray-400 mt-0.5">P-02 · Linked to LogiKal · QT-2026-0047</p></div>
+          <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-semibold">Draft BOQ</span>
+        </div>
+        <table class="w-full text-xs">
+          <thead><tr class="bg-steel/8 text-gray-500 font-semibold">
+            <th class="text-left px-4 py-2.5 w-8">#</th>
+            <th class="text-left px-3 py-2.5">Description</th>
+            <th class="text-right px-3 py-2.5 w-16">Qty</th>
+            <th class="text-right px-3 py-2.5 w-12">Unit</th>
+            <th class="text-right px-3 py-2.5 w-24">Rate (SAR)</th>
+            <th class="text-right px-4 py-2.5 w-28">Total (SAR)</th>
+          </tr></thead>
+          <tbody class="divide-y divide-gray-50">
+            <tr class="hover:bg-gray-50"><td class="px-4 py-2.5 text-gray-400">01</td><td class="px-3 py-2.5 text-gray-700">Aluminum Curtain Wall System — Type A</td><td class="px-3 py-2.5 text-right text-gray-700">1,200</td><td class="px-3 py-2.5 text-right text-gray-500">m²</td><td class="px-3 py-2.5 text-right text-gray-700">220</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">264,000</td></tr>
+            <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-2.5 text-gray-400">02</td><td class="px-3 py-2.5 text-gray-700">Structural Glazing — 8mm DGU</td><td class="px-3 py-2.5 text-right text-gray-700">800</td><td class="px-3 py-2.5 text-right text-gray-500">m²</td><td class="px-3 py-2.5 text-right text-gray-700">180</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">144,000</td></tr>
+            <tr class="hover:bg-gray-50"><td class="px-4 py-2.5 text-gray-400">03</td><td class="px-3 py-2.5 text-gray-700">Aluminum Spandrel Panels</td><td class="px-3 py-2.5 text-right text-gray-700">240</td><td class="px-3 py-2.5 text-right text-gray-500">m²</td><td class="px-3 py-2.5 text-right text-gray-700">150</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">36,000</td></tr>
+            <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-2.5 text-gray-400">04</td><td class="px-3 py-2.5 text-gray-700">Corner Mullion Units — Special Profile</td><td class="px-3 py-2.5 text-right text-gray-700">48</td><td class="px-3 py-2.5 text-right text-gray-500">pcs</td><td class="px-3 py-2.5 text-right text-gray-700">850</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">40,800</td></tr>
+            <tr class="hover:bg-gray-50"><td class="px-4 py-2.5 text-gray-400">05</td><td class="px-3 py-2.5 text-gray-700">Sealant & Weatherproofing System</td><td class="px-3 py-2.5 text-right text-gray-700">1</td><td class="px-3 py-2.5 text-right text-gray-500">lot</td><td class="px-3 py-2.5 text-right text-gray-700">18,000</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">18,000</td></tr>
+            <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-2.5 text-gray-400">06</td><td class="px-3 py-2.5 text-gray-700">Transportation & Site Delivery</td><td class="px-3 py-2.5 text-right text-gray-700">1</td><td class="px-3 py-2.5 text-right text-gray-500">lot</td><td class="px-3 py-2.5 text-right text-gray-700">12,000</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">12,000</td></tr>
+            <tr class="hover:bg-gray-50"><td class="px-4 py-2.5 text-gray-400">07</td><td class="px-3 py-2.5 text-gray-700">Installation Labour</td><td class="px-3 py-2.5 text-right text-gray-700">1,200</td><td class="px-3 py-2.5 text-right text-gray-500">m²</td><td class="px-3 py-2.5 text-right text-gray-700">85</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">102,000</td></tr>
+            <tr class="bg-gray-50 hover:bg-gray-100"><td class="px-4 py-2.5 text-gray-400">08</td><td class="px-3 py-2.5 text-gray-700">QA / Testing & Commissioning</td><td class="px-3 py-2.5 text-right text-gray-700">1</td><td class="px-3 py-2.5 text-right text-gray-500">lot</td><td class="px-3 py-2.5 text-right text-gray-700">15,000</td><td class="px-4 py-2.5 text-right font-semibold text-gray-800">15,000</td></tr>
+          </tbody>
+        </table>
+        <div class="border-t border-gray-200 p-4 space-y-2">
+          <div class="flex justify-between text-sm"><span class="text-gray-500">Subtotal</span><span class="font-semibold text-gray-800">SAR 631,800</span></div>
+          <div class="flex justify-between text-sm"><span class="text-gray-400">VAT (15%)</span><span class="text-gray-600">SAR 94,770</span></div>
+          <div class="flex justify-between items-center pt-2 border-t border-gray-200">
+            <span class="font-bold text-steel">TOTAL QUOTE VALUE</span>
+            <span class="text-xl font-extrabold text-steel">SAR 726,570</span>
+          </div>
+        </div>
+
+        <!-- PDF Delivery -->
+        <div class="p-4 border-t border-gray-100 bg-gray-50">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="p-2 bg-red-100 rounded-lg"><i class="fas fa-file-pdf text-red-400"></i></div>
+              <div><p class="text-xs font-semibold text-gray-700">PDF Delivery — P-03</p><p class="text-xs text-gray-400">Pending LogiKal completion · Auto-send via Make.com on approval</p></div>
+            </div>
+            <button disabled class="px-4 py-2 bg-gray-200 text-gray-400 rounded-lg text-xs font-semibold cursor-not-allowed">Generate PDF (pending BOM)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

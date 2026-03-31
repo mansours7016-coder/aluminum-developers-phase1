@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Aluminum Developers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            steel: '#162D4E',
+            'steel-mid': '#1F4070',
+            'steel-light': '#2C5F9A',
+            gold: '#D4922A',
+            'gold-light': '#F5C842',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sidebar-link { transition: all 0.15s; }
+    .sidebar-link:hover { background: rgba(255,255,255,0.08); }
+    .sidebar-link.active { background: rgba(212,146,42,0.15); border-left: 3px solid #D4922A; }
+    .stage-bar { transition: width 0.6s ease; }
+  </style>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Layout -->
+<div class="flex min-h-screen">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-steel min-h-screen flex flex-col fixed left-0 top-0 z-30">
+    <!-- Logo -->
+    <div class="px-6 py-6 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-gold rounded-lg flex items-center justify-center">
+          <i class="fas fa-layer-group text-white text-sm"></i>
+        </div>
+        <div>
+          <p class="text-white font-bold text-sm leading-tight">ALUMINUM</p>
+          <p class="text-white font-bold text-sm leading-tight">DEVELOPERS</p>
+        </div>
+      </div>
+      <p class="text-white/40 text-xs mt-2">AI Automation Programme · Phase 1</p>
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 px-3 py-4 space-y-1">
+      <p class="text-white/30 text-xs font-semibold uppercase tracking-wider px-3 mb-2">Phase 1 Workflow</p>
+
+      <a href="index.html" class="sidebar-link active flex items-center gap-3 px-3 py-2.5 rounded-lg text-white text-sm">
+        <i class="fas fa-chart-line w-4 text-gold"></i> Dashboard
+      </a>
+      <a href="inquiry.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 text-sm">
+        <i class="fas fa-inbox w-4"></i> Inquiry Intake
+      </a>
+      <a href="pipeline.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 text-sm">
+        <i class="fas fa-filter w-4"></i> Lead Pipeline
+      </a>
+      <a href="quotation.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 text-sm">
+        <i class="fas fa-file-invoice w-4"></i> Quotations
+      </a>
+      <a href="communications.html" class="sidebar-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/70 text-sm">
+        <i class="fas fa-comments w-4"></i> Communications
+      </a>
+
+      <div class="pt-4 border-t border-white/10 mt-4">
+        <p class="text-white/30 text-xs font-semibold uppercase tracking-wider px-3 mb-2">Integrations</p>
+        <div class="px-3 py-2 space-y-2">
+          <div class="flex items-center gap-2 text-xs text-white/50">
+            <span class="w-2 h-2 rounded-full bg-green-400"></span> Make.com — Active
+          </div>
+          <div class="flex items-center gap-2 text-xs text-white/50">
+            <span class="w-2 h-2 rounded-full bg-green-400"></span> WhatsApp API — Active
+          </div>
+          <div class="flex items-center gap-2 text-xs text-white/50">
+            <span class="w-2 h-2 rounded-full bg-yellow-400"></span> Orgadata LogiKal — Pending
+          </div>
+          <div class="flex items-center gap-2 text-xs text-white/50">
+            <span class="w-2 h-2 rounded-full bg-green-400"></span> OpenAI Layer — Active
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- User -->
+    <div class="px-4 py-4 border-t border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-steel-light flex items-center justify-center text-white text-xs font-bold">OM</div>
+        <div>
+          <p class="text-white text-xs font-medium">Ops Manager</p>
+          <p class="text-white/40 text-xs">Riyadh Office</p>
+        </div>
+        <i class="fas fa-cog text-white/30 text-xs ml-auto cursor-pointer hover:text-white/60"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 flex-1 flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="bg-white border-b border-gray-200 px-8 py-4 flex items-center justify-between sticky top-0 z-20">
+      <div>
+        <h1 class="text-xl font-bold text-steel">Executive Dashboard</h1>
+        <p class="text-sm text-gray-500">Phase 1 — Inquiry to Quotation Pipeline</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="text-sm text-gray-400">28 March 2026</span>
+        <button onclick="window.location='inquiry.html'" class="bg-gold hover:bg-gold/90 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2">
+          <i class="fas fa-plus"></i> New Inquiry
+        </button>
+        <div class="relative">
+          <i class="fas fa-bell text-gray-400 text-lg cursor-pointer"></i>
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-white text-xs flex items-center justify-center">3</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 p-8 space-y-8">
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-6">
+        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Total Active Leads</p>
+              <p class="text-3xl font-bold text-steel mt-1">24</p>
+              <p class="text-xs text-green-600 mt-1 font-medium"><i class="fas fa-arrow-up text-xs"></i> +6 this week</p>
+            </div>
+            <div class="w-11 h-11 bg-steel/10 rounded-xl flex items-center justify-center">
+              <i class="fas fa-users text-steel text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Quotes In Progress</p>
+              <p class="text-3xl font-bold text-steel mt-1">9</p>
+              <p class="text-xs text-yellow-600 mt-1 font-medium"><i class="fas fa-clock text-xs"></i> 3 overdue</p>
+            </div>
+            <div class="w-11 h-11 bg-gold/10 rounded-xl flex items-center justify-center">
+              <i class="fas fa-file-invoice text-gold text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Pending Follow-ups</p>
+              <p class="text-3xl font-bold text-steel mt-1">7</p>
+              <p class="text-xs text-red-500 mt-1 font-medium"><i class="fas fa-exclamation-circle text-xs"></i> 2 urgent</p>
+            </div>
+            <div class="w-11 h-11 bg-red-50 rounded-xl flex items-center justify-center">
+              <i class="fas fa-bell text-red-400 text-lg"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl p-6 border border-gray-100 shadow-sm">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-sm text-gray-500 font-medium">Win Rate (30 days)</p>
+              <p class="text-3xl font-bold text-steel mt-1">68%</p>
+              <p class="text-xs text-green-600 mt-1 font-medium"><i class="fas fa-arrow-up text-xs"></i> +12% vs last month</p>
+            </div>
+            <div class="w-11 h-11 bg-green-50 rounded-xl flex items-center justify-center">
+              <i class="fas fa-trophy text-green-500 text-lg"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pipeline Funnel + Activity -->
+      <div class="grid grid-cols-3 gap-6">
+
+        <!-- Pipeline Stages -->
+        <div class="col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-bold text-steel text-base">Phase 1 Pipeline — Live Status</h2>
+            <a href="pipeline.html" class="text-xs text-steel-light hover:underline font-medium">View all <i class="fas fa-arrow-right text-xs"></i></a>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Stage rows -->
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="flex items-center gap-2 font-medium text-gray-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-blue-400 inline-block"></span>
+                  Lead Capture & Qualification
+                </span>
+                <span class="text-gray-500 font-medium">8 leads</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2.5">
+                <div class="stage-bar bg-blue-400 h-2.5 rounded-full" style="width: 100%"></div>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">P-01 — WhatsApp (5), Email (2), Web Form (1)</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="flex items-center gap-2 font-medium text-gray-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-400 inline-block"></span>
+                  Technical Clarification
+                </span>
+                <span class="text-gray-500 font-medium">6 leads</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2.5">
+                <div class="stage-bar bg-purple-400 h-2.5 rounded-full" style="width: 75%"></div>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">P-05 — Awaiting drawings (3), Measurements in progress (3)</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="flex items-center gap-2 font-medium text-gray-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>
+                  Proposal & Quotation
+                </span>
+                <span class="text-gray-500 font-medium">5 leads</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2.5">
+                <div class="stage-bar bg-gold h-2.5 rounded-full" style="width: 62%"></div>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">P-02 — LogiKal config (2), Under review (2), Sent to client (1)</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="flex items-center gap-2 font-medium text-gray-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-orange-400 inline-block"></span>
+                  Awaiting Client Decision
+                </span>
+                <span class="text-gray-500 font-medium">3 leads</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2.5">
+                <div class="stage-bar bg-orange-400 h-2.5 rounded-full" style="width: 37%"></div>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">P-03 / P-04 — Follow-up sent, client reviewing</p>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span class="flex items-center gap-2 font-medium text-gray-700">
+                  <span class="w-2.5 h-2.5 rounded-full bg-green-500 inline-block"></span>
+                  Won / Confirmed
+                </span>
+                <span class="text-gray-500 font-medium">2 this month</span>
+              </div>
+              <div class="w-full bg-gray-100 rounded-full h-2.5">
+                <div class="stage-bar bg-green-500 h-2.5 rounded-full" style="width: 25%"></div>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">Order Confirmation received — handoff to Phase 2</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Channel Breakdown -->
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <h2 class="font-bold text-steel text-base mb-4">Inquiry Channels</h2>
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-100">
+              <div class="flex items-center gap-3">
+                <i class="fab fa-whatsapp text-green-600 text-xl"></i>
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">WhatsApp</p>
+                  <p class="text-xs text-gray-500">Primary channel</p>
+                </div>
+              </div>
+              <span class="text-xl font-bold text-green-600">14</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-blue-50 rounded-lg border border-blue-100">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-envelope text-blue-500 text-xl"></i>
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">Email</p>
+                  <p class="text-xs text-gray-500">Standard business</p>
+                </div>
+              </div>
+              <span class="text-xl font-bold text-blue-500">6</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-100">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-globe text-purple-500 text-xl"></i>
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">Web Form</p>
+                  <p class="text-xs text-gray-500">Structured intake</p>
+                </div>
+              </div>
+              <span class="text-xl font-bold text-purple-500">3</span>
+            </div>
+            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg border border-gray-100">
+              <div class="flex items-center gap-3">
+                <i class="fas fa-phone text-gray-500 text-xl"></i>
+                <div>
+                  <p class="text-sm font-semibold text-gray-800">Phone</p>
+                  <p class="text-xs text-gray-500">Manual handoff</p>
+                </div>
+              </div>
+              <span class="text-xl font-bold text-gray-500">1</span>
+            </div>
+          </div>
+          <div class="mt-4 pt-4 border-t border-gray-100">
+            <p class="text-xs text-gray-400 font-medium">AI Auto-Processed</p>
+            <div class="flex items-center gap-2 mt-1">
+              <div class="flex-1 bg-gray-100 rounded-full h-2">
+                <div class="bg-steel-light h-2 rounded-full" style="width:83%"></div>
+              </div>
+              <span class="text-sm font-bold text-steel">83%</span>
+            </div>
+            <p class="text-xs text-gray-400 mt-1">20 of 24 inquiries auto-classified</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity + Urgent Actions -->
+      <div class="grid grid-cols-3 gap-6">
+
+        <!-- Recent Inquiries -->
+        <div class="col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-steel text-base">Recent Inquiries</h2>
+            <a href="pipeline.html" class="text-xs text-steel-light hover:underline font-medium">See all</a>
+          </div>
+          <div class="space-y-0 divide-y divide-gray-50">
+
+            <div class="py-3 flex items-center gap-4">
+              <div class="w-9 h-9 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fab fa-whatsapp text-green-600 text-sm"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-gray-800">Abdullah Al-Rashidi</p>
+                  <span class="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-medium">New</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Aluminum facade — 4-story residential, Riyadh. Needs BOQ + drawings.</p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-xs text-gray-400">2h ago</p>
+                <button onclick="window.location='pipeline.html'" class="text-xs text-steel-light font-medium hover:underline mt-0.5">View</button>
+              </div>
+            </div>
+
+            <div class="py-3 flex items-center gap-4">
+              <div class="w-9 h-9 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-envelope text-blue-500 text-sm"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-gray-800">Al-Noor Contracting</p>
+                  <span class="text-xs bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full font-medium">Quoting</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Curtain wall system, commercial tower — Qassim. Quote due tomorrow.</p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-xs text-gray-400">Yesterday</p>
+                <button onclick="window.location='quotation.html'" class="text-xs text-steel-light font-medium hover:underline mt-0.5">View Quote</button>
+              </div>
+            </div>
+
+            <div class="py-3 flex items-center gap-4">
+              <div class="w-9 h-9 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fas fa-globe text-purple-500 text-sm"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-gray-800">Mohammed Al-Ghamdi</p>
+                  <span class="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">Technical</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Aluminum doors + windows — villa project, 3 units. Awaiting measurements.</p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-xs text-gray-400">2 days ago</p>
+                <button onclick="window.location='pipeline.html'" class="text-xs text-steel-light font-medium hover:underline mt-0.5">View</button>
+              </div>
+            </div>
+
+            <div class="py-3 flex items-center gap-4">
+              <div class="w-9 h-9 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <i class="fab fa-whatsapp text-green-600 text-sm"></i>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <p class="text-sm font-semibold text-gray-800">Basil Engineering Co.</p>
+                  <span class="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-full font-medium">Awaiting Decision</span>
+                </div>
+                <p class="text-xs text-gray-500 truncate">Shop fronts — 6 units, Riyadh mall. Quote sent 3 days ago. Follow-up needed.</p>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <p class="text-xs text-gray-400">3 days ago</p>
+                <button onclick="window.location='communications.html'" class="text-xs text-gold font-medium hover:underline mt-0.5">Follow Up</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Urgent Actions -->
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6">
+          <h2 class="font-bold text-steel text-base mb-4">Urgent Actions</h2>
+          <div class="space-y-3">
+
+            <div class="p-3 bg-red-50 border border-red-100 rounded-lg">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-exclamation-circle text-red-500 text-sm mt-0.5"></i>
+                <div>
+                  <p class="text-xs font-semibold text-red-700">Quote Overdue</p>
+                  <p class="text-xs text-red-600 mt-0.5">Al-Noor Contracting — curtain wall. Due yesterday.</p>
+                  <button onclick="window.location='quotation.html'" class="text-xs text-red-600 underline mt-1 font-medium">Open Quote</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-yellow-50 border border-yellow-100 rounded-lg">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-clock text-yellow-600 text-sm mt-0.5"></i>
+                <div>
+                  <p class="text-xs font-semibold text-yellow-800">Follow-up Due</p>
+                  <p class="text-xs text-yellow-700 mt-0.5">Basil Eng. — no response in 3 days. WhatsApp follow-up required.</p>
+                  <button onclick="window.location='communications.html'" class="text-xs text-yellow-700 underline mt-1 font-medium">Send Follow-up</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-blue-50 border border-blue-100 rounded-lg">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-ruler-combined text-blue-500 text-sm mt-0.5"></i>
+                <div>
+                  <p class="text-xs font-semibold text-blue-800">Measurements Needed</p>
+                  <p class="text-xs text-blue-700 mt-0.5">Al-Ghamdi villa — site visit not yet booked.</p>
+                  <button onclick="window.location='pipeline.html'" class="text-xs text-blue-700 underline mt-1 font-medium">Schedule Visit</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-3 bg-green-50 border border-green-100 rounded-lg">
+              <div class="flex items-start gap-2">
+                <i class="fas fa-check-circle text-green-500 text-sm mt-0.5"></i>
+                <div>
+                  <p class="text-xs font-semibold text-green-800">New Inquiry — Unassigned</p>
+                  <p class="text-xs text-green-700 mt-0.5">Abdullah Al-Rashidi — arrived 2h ago via WhatsApp. Assign BD team.</p>
+                  <button onclick="window.location='inquiry.html'" class="text-xs text-green-700 underline mt-1 font-medium">Assign Now</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Automation Status -->
+      <div class="bg-steel rounded-xl p-6 text-white">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <i class="fas fa-robot text-gold text-xl"></i>
+            <h2 class="font-bold text-base">Make.com Automation Status — Today</h2>
+          </div>
+          <span class="text-xs text-white/50">Last sync: 5 min ago</span>
+        </div>
+        <div class="grid grid-cols-4 gap-4">
+          <div class="bg-white/10 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-white">18</p>
+            <p class="text-xs text-white/60 mt-1">Inquiries Auto-Captured</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-white">14</p>
+            <p class="text-xs text-white/60 mt-1">AI Acknowledgements Sent</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-white">7</p>
+            <p class="text-xs text-white/60 mt-1">Internal Routing Alerts</p>
+          </div>
+          <div class="bg-white/10 rounded-lg p-4 text-center">
+            <p class="text-2xl font-bold text-white">3</p>
+            <p class="text-xs text-white/60 mt-1">Quote PDFs Delivered</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
